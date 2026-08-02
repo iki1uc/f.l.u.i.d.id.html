@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>TECH – Master RESPO Engine</title>
+
+<style>
+  body { background:#000; color:#0f0; font-family:monospace; padding:20px; }
+  h1 { color:#0f0; }
+  .box { border:1px solid #0f0; padding:15px; margin-bottom:20px; }
+  .label { color:#6f6; }
+  .value { color:#0f0; }
+</style>
+</head>
+
+<body>
+
+<h1>TECH – Master RESPO Engine</h1>
+
+<div class="box">
+  <h3>RESPO Input</h3>
+  <div class="label">ID:</div>
+  <div class="value" id="id">–</div>
+
+  <div class="label">Axis:</div>
+  <div class="value" id="axis">–</div>
+
+  <div class="label">Orbit:</div>
+  <div class="value" id="orbit">–</div>
+
+  <div class="label">Pulse:</div>
+  <div class="value" id="pulse">–</div>
+</div>
+
+<div class="box">
+  <h3>GEN / REV / AIR / AIV / EVO / FUSION</h3>
+
+  <div class="label">GEN:</div>
+  <div class="value" id="gen">–</div>
+
+  <div class="label">REV:</div>
+  <div class="value" id="rev">–</div>
+
+  <div class="label">AIR:</div>
+  <div class="value" id="air">–</div>
+
+  <div class="label">AIV:</div>
+  <div class="value" id="aiv">–</div>
+
+  <div class="label">EVO:</div>
+  <div class="value" id="evo">–</div>
+
+  <div class="label">FUSION:</div>
+  <div class="value" id="fusion">–</div>
+</div>
+
+<script type="module">
+
+  // Importiere alle JS-Dateien (von oben nach unten)
+  import { AIR } from "./AIR.js";
+  import { AIV } from "./AIV.js";
+  import { GEN } from "./GEN.js";
+  import { REV_FORM } from "./REV.js";
+  import { EVO_FORM } from "./EVO.js";
+  import { EVO_FUSION } from "./Fusion.js";
+
+  // Dummy-RESPO (AUTO liefert später echtes RESPO)
+  const respo = {
+    room: "ANKER",
+    axis: 12,
+    orbit: 4,
+    pulse: "good",
+    tick: 33
+  };
+
+  // Anzeige RESPO
+  document.getElementById("id").innerText = respo.room;
+  document.getElementById("axis").innerText = respo.axis;
+  document.getElementById("orbit").innerText = respo.orbit;
+  document.getElementById("pulse").innerText = respo.pulse;
+
+  // GEN
+  const gen = GEN(respo);
+  document.getElementById("gen").innerText = JSON.stringify(gen);
+
+  // REV
+  const rev = REV_FORM(respo);
+  document.getElementById("rev").innerText = JSON.stringify(rev);
+
+  // AIR
+  const air = AIR(respo);
+  document.getElementById("air").innerText = JSON.stringify(air);
+
+  // AIV
+  const aiv = AIV(respo);
+  document.getElementById("aiv").innerText = JSON.stringify(aiv);
+
+  // EVO
+  const evo = EVO_FORM(respo);
+  document.getElementById("evo").innerText = JSON.stringify(evo);
+
+  // FUSION
+  const fusion = EVO_FUSION(respo);
+  document.getElementById("fusion").innerText = JSON.stringify(fusion);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>TECH – ID · AUTO · CUBE · TriCoder</title>
+
+<style>
+  body { background:#000; color:#0f0; font-family:monospace; padding:20px; }
+  h1 { color:#0f0; }
+  .box { border:1px solid #0f0; padding:15px; margin-bottom:20px; }
+  .label { color:#6f6; }
+  .value { color:#0f0; }
+  .big { font-size:32px; margin-top:10px; }
+</style>
+</head>
+
+<body>
+
+<h1>TECH – ID · AUTO · CUBE · TriCoder</h1>
+
+<div class="box">
+  <h3>ID</h3>
+  <div class="label">Raum:</div>
+  <div class="value" id="id-room">–</div>
+</div>
+
+<div class="box">
+  <h3>AUTO RESPO</h3>
+  <div class="label">Axis:</div>
+  <div class="value" id="axis">–</div>
+
+  <div class="label">Orbit:</div>
+  <div class="value" id="orbit">–</div>
+
+  <div class="label">Pulse:</div>
+  <div class="value" id="pulse">–</div>
+
+  <div class="label">Gültigkeit:</div>
+  <div class="big" id="sand">⏳</div>
+</div>
+
+<div class="box">
+  <h3>Tri‑Coder (mathematisch)</h3>
+  <div class="label">7482‑Code:</div>
+  <div class="value" id="tri7482">–</div>
+
+  <div class="label">BORG‑Modus:</div>
+  <div class="value" id="borg">–</div>
+</div>
+
+<div class="box">
+  <h3>CUBE Architektur</h3>
+  <div class="label">CUBE‑State:</div>
+  <div class="value" id="cube-state">–</div>
+</div>
+
+<script type="module">
+
+  import { AUTO_START } from "./AUTO/AUTO_CORE.js";
+
+  // TriCoder: 7482 mathematische Transformation
+  function triCoder7482(axis, orbit){
+    return (axis * 7 + orbit * 4 + 8 * 2).toString(16).toUpperCase();
+  }
+
+  // BORG-Modus: einfache Logik
+  function borgMode(pulse){
+    return pulse === "good" ? "BORG‑STABIL" : "BORG‑NEUTRAL";
+  }
+
+  // CUBE-State
+  function cubeState(axis, orbit){
+    return `CUBE[${axis % 9}:${orbit % 3}]`;
+  }
+
+  // AUTO → TECH
+  window.updateTECH = function(state){
+
+    // ID
+    document.getElementById("id-room").innerText = state.room;
+
+    // AUTO RESPO
+    document.getElementById("axis").innerText = state.respo.axis;
+    document.getElementById("orbit").innerText = state.respo.orbit;
+    document.getElementById("pulse").innerText = state.respo.pulse;
+
+    // Sanduhr
+    document.getElementById("sand").innerText = "⏳";
+
+    // TriCoder
+    document.getElementById("tri7482").innerText =
+      triCoder7482(state.respo.axis, state.respo.orbit);
+
+    // BORG
+    document.getElementById("borg").innerText =
+      borgMode(state.respo.pulse);
+
+    // CUBE
+    document.getElementById("cube-state").innerText =
+      cubeState(state.respo.axis, state.respo.orbit);
+  };
+
+  // AUTO starten
+  AUTO_START("ANKER");
+
+</script>
+
+</body>
+</html>
